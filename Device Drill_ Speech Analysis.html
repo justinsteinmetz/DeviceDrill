@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Drill: Speech Analysis</title>
+<meta name="claude:search" content="A three-round revision game on stylistic devices for speech analysis. Players name one of seven devices, pick the sharpest account of its effect, then choose the two key devices in a Douglass extract and compare with a model. Comic-book print style that grows more broken, then turns plain and quiet for the extract, with a score and countdown timer.">
+<style>
+:root{--bg:#111014;--card:#1c1a21;--ink:#f2eee6;--mute:#a59f95;--acc:#e8b54a;--ok:#4fbf85;--no:#e0685c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:760px;margin:auto}h1{font:700 34px/1.1 Georgia,serif;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header p{color:var(--mute);margin:0 0 14px}.bar{display:flex;justify-content:space-between;gap:8px;color:var(--acc);font-weight:700;margin:14px 0}
+.card{background:var(--card);border-radius:14px;padding:22px}.q{font:24px/1.4 Georgia,serif;margin:0 0 6px}.src{color:var(--mute);font-size:14px;margin:0 0 16px}
+button{font:inherit;color:var(--ink);background:#2a2731;border:2px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer}
+.opts{display:grid;gap:10px}.opts button{text-align:left}.opts button.ok{border-color:var(--ok)}.opts button.no{border-color:var(--no)}
+.go{background:var(--acc);color:#16130c;font-weight:700;margin-top:14px}.fb{margin-top:14px;border-left:4px solid var(--acc);padding-left:12px}
+textarea{width:100%;min-height:130px;font:inherit;background:#0c0b0f;color:var(--ink);border:1px solid #444;border-radius:10px;padding:12px}
+label{display:block;margin-top:6px}details{margin-top:20px;color:var(--mute)}dt{color:var(--ink);font-weight:700;margin-top:8px}dd{margin:0}
+</style>
+<header><h1>Device Drill</h1><p>Naming it gets you a point. Explaining it gets you the grade.</p></header>
+<div class="bar"><span id="round">20 minutes · 3 rounds</span><span id="score">Drill 0/20</span><span id="clock">20:00</span></div>
+<div id="alert" role="alert"></div>
+<div id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<section class="card" id="stage" tabindex="-1">
+<p class="q">Work in pairs: A and B.</p>
+<p>1. <b>Name it</b>: 8 lines, about 4 minutes<br>2. <b>So what?</b>: 6 effects, about 7 minutes<br>3. <b>Choose it</b>: 1 extract, about 9 minutes</p>
+<p>Same seven devices as your marking sheet.</p>
+<p>Drill score: spotting and judging. Analysis score: your writing.</p>
+<p>Rounds 1 and 2: one chooses, the other explains why BEFORE the answer shows. Swap every question.</p>
+<button class="go" id="start">Start</button>
+</section>
+<details><summary>Device bank (hidden during round 1)</summary><dl id="bank"></dl></details>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b0f3b;--card:#fffdf2;--ink:#14101f;--mute:#4d4663;--acc:#ffe14a;--ok:#00a86b;--no:#e0218a}
+html{background:#1b0f3b}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#fff;background:radial-gradient(#ff3da5 1.6px,transparent 2px) 0 0/14px 14px,linear-gradient(135deg,#1b0f3b 35%,#4a1275 70%,#0b6f8f);background-attachment:fixed;min-height:100vh}
+h1{font:400 56px/1 Bangers,Impact,sans-serif;letter-spacing:3px;color:#fff;text-shadow:-4px 0 #00e5ff,4px 0 #ff2e97;transform:rotate(-2deg);animation:glitch 1.2s steps(1) 1}
+@keyframes glitch{20%{text-shadow:6px -3px #00e5ff,-6px 3px #ff2e97;translate:3px 0}50%{text-shadow:-8px 2px #00e5ff,8px -2px #ff2e97;translate:-3px 0}80%{translate:0}}
+header p{display:inline-block;background:var(--acc);color:var(--ink);font-weight:700;padding:4px 12px;border:3px solid var(--ink);transform:rotate(.6deg)}
+.bar{font:22px Bangers,Impact,sans-serif;letter-spacing:1.5px;color:var(--ink)}.bar span{background:#00e5ff;border:3px solid var(--ink);padding:2px 12px;box-shadow:4px 4px 0 var(--ink)}
+.card{color:var(--ink);border:4px solid var(--ink);border-radius:3px;box-shadow:-7px 7px 0 #ff2e97,7px -5px 0 #00e5ff;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.96) rotate(-1deg)}}
+.q{font:700 24px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif}.src{display:inline-block;background:var(--acc);color:var(--ink);border:2px solid var(--ink);padding:2px 8px;font-weight:700}
+button{color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:3px;box-shadow:4px 4px 0 var(--ink);font-weight:700}
+button:disabled{color:var(--ink);opacity:.75}.go:disabled{cursor:not-allowed;opacity:.45}.opts button.ok{background:#8dffc4;border-color:var(--ink);opacity:1}.opts button.no{background:#ff9ccc;border-color:var(--ink);opacity:1}
+.opts button.ok::after{content:" ✔ THIS ONE!";font-family:Bangers,Impact,sans-serif}.opts button.no::after{content:" ✘ NOPE!";font-family:Bangers,Impact,sans-serif}
+.opts button.sel{background:var(--acc);opacity:1}.opts button.sel::after{content:" ◀ OUR PICK";font-family:Bangers,Impact,sans-serif}.mine{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.go{scroll-margin-bottom:20px;background:var(--acc);font:24px Bangers,Impact,sans-serif;letter-spacing:2px}
+.fb{background:#d9f9ff;border:3px solid var(--ink);padding:12px}textarea{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:3px}
+details{color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:10px 14px;margin-top:26px}dt{color:#b0136a}
+.bar span{white-space:nowrap}@media (max-width:420px){.bar{font-size:17px;letter-spacing:.5px}.bar span{padding:2px 7px}}
+#alert:not(:empty){background:#ff9ccc;color:var(--ink);border:4px solid var(--ink);padding:4px 16px 16px;margin-bottom:18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){h1,.card{animation:none}}
+</style>
+<style>
+body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#ffffff1f 0 3deg,transparent 3deg 11deg)}
+h1{font-size:clamp(54px,15vw,104px);color:var(--acc);-webkit-text-stroke:3px #14101f;paint-order:stroke fill;text-shadow:-5px 0 #00e5ff,5px 0 #ff2e97,0 8px 0 #14101f}
+.card{animation:slam .45s steps(6) both}
+@keyframes slam{0%{transform:scale(1.18) rotate(4deg)}60%{transform:scale(.96) rotate(-2deg)}100%{transform:none}}
+.opts button:nth-child(odd){transform:rotate(-.8deg)}.opts button:nth-child(even){transform:rotate(.8deg)}.opts button:not(:disabled):hover,.opts button:focus-visible{background:var(--acc);transform:scale(1.03)}
+/* world 1: flat newsprint */
+body[data-r="1"]{background:radial-gradient(#e0218a55 3px,transparent 3.5px) 0 0/18px 18px,#ffd100}
+body[data-r="1"]::before{background:repeating-conic-gradient(#ff5a1f55 0 4deg,transparent 4deg 12deg)}
+body[data-r="1"] .card{box-shadow:10px 10px 0 #14101f}
+/* world 2: neon on black */
+body[data-r="2"]{background:linear-gradient(115deg,#05010f 55%,#3b0764)}
+body[data-r="2"]::before{background:repeating-conic-gradient(#00e5ff30 0 1deg,transparent 1deg 9deg,#ff2e9730 9deg 10deg,transparent 10deg 18deg)}
+body[data-r="2"] .card{background:#12081f;color:#fff;border-color:#00e5ff;box-shadow:-9px 9px 0 #ff2e97,9px -7px 0 #00e5ff}
+body[data-r="2"] .q{text-shadow:-2px 0 #00e5ffaa,2px 0 #ff2e97aa}
+body[data-r="2"] .fb{color:#14101f}
+.burst{position:fixed;left:50%;top:42%;z-index:9;pointer-events:none;width:270px;height:270px;margin:-135px;display:grid;place-items:center;background:var(--c);clip-path:polygon(50% 0,60% 22%,79% 7%,76% 31%,100% 28%,83% 48%,100% 66%,76% 68%,83% 93%,60% 78%,50% 100%,39% 79%,17% 94%,23% 69%,0 68%,17% 49%,0 29%,24% 31%,20% 7%,40% 22%);font:62px Bangers,Impact,sans-serif;color:#fff;-webkit-text-stroke:3px #14101f;paint-order:stroke fill;animation:boom .8s steps(10) forwards}
+@keyframes boom{0%{transform:scale(.2) rotate(-30deg)}35%{transform:scale(1.15) rotate(6deg)}70%{transform:scale(1) rotate(-3deg);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.burst{display:none}.card{animation:none}}
+/* compact header once playing */
+body.playing header h1{font-size:30px;letter-spacing:2px;-webkit-text-stroke:2px #14101f;text-shadow:-3px 0 #00e5ff,3px 0 #ff2e97;animation:none;margin:0}
+body.playing header p{display:none}
+body.playing .bar{margin-top:18px}
+/* no rays */
+body::before{display:none}
+body[data-r="2"]{background:radial-gradient(#00e5ff33 1.6px,transparent 2px) 0 0/18px 18px,linear-gradient(115deg,#05010f 55%,#3b0764)}
+body[data-r="1"] header h1{text-shadow:-3px 0 #00e5ff,3px 0 #ff2e97}
+body[data-r="2"]{background:repeating-linear-gradient(0deg,#0000 0 3px,#0007 3px 5px),linear-gradient(#0000 21%,#ff2e9755 21% 21.6%,#0000 21.6% 63%,#00e5ff44 63% 63.3%,#0000 63.3% 86%,#ff2e9733 86% 89%,#0000 89%),radial-gradient(#00e5ff33 1.6px,transparent 2px) 0 0/18px 18px,linear-gradient(115deg,#05010f 55%,#3b0764);background-attachment:fixed}
+body[data-r="2"] header h1{text-shadow:-6px 2px #00e5ff,6px -2px #ff2e97}
+body[data-r="2"] .card{transform:rotate(-.4deg)}
+/* short jolt on each new question: movement and colour slip only, no flashing */
+body[data-r="1"] .card.jolt{animation:j1 .25s steps(4) 1}
+body[data-r="2"] .card.jolt{animation:j2 .45s steps(1) 1}
+@keyframes j1{0%{transform:scale(1.04) rotate(1.5deg)}}
+@keyframes j2{0%{transform:translateX(-14px) skewX(7deg);clip-path:polygon(0 0,100% 0,100% 30%,94% 30%,94% 46%,100% 46%,100% 100%,0 100%)}25%{transform:translateX(11px) skewX(-4deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 68%,7% 68%,7% 55%,0 55%)}50%{transform:translateX(-5px)}75%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){body[data-r] .card.jolt{animation:none}}
+/* round 3: the noise stops. cream, black type, one thin red rule */
+body[data-r="3"]{background:#f4eddc;color:#14101f}
+body[data-r="3"] header h1{color:#14101f;-webkit-text-stroke:0;text-shadow:none;transform:none}
+body[data-r="3"] .bar{color:#14101f}
+body[data-r="3"] .bar span{background:none;border:0;box-shadow:none;padding:0}
+body[data-r="3"] .card{animation:none;transform:none;background:none;border:0;border-top:2px solid #b3001b;border-radius:0;box-shadow:none;padding:24px 0 0}
+body[data-r="3"] .q{font:21px/1.6 Georgia,serif}
+body[data-r="3"] .src{background:none;border:0;padding:0}
+body[data-r="3"] button{background:#14101f;color:#f4eddc;border:2px solid #14101f;box-shadow:none}
+body[data-r="3"] textarea{background:#fffdf6;border:1px solid #14101f}
+body[data-r="3"] .fb{background:none;border:1px solid #14101f}
+body[data-r="3"] input{accent-color:#14101f}
+body[data-r="3"] details{background:none;border:1px solid #14101f}
+body[data-r="3"] dt{color:#14101f}
+body[data-r="3"] #alert:not(:empty){background:#fffdf6;border:2px solid #14101f}
+:not(#stage):focus-visible{outline:4px solid #0047d6;outline-offset:3px}
+body[data-r="2"] :not(#stage):focus-visible{outline-color:#ffe14a}
+</style>
+<script>
+const bank={"Antithesis":"Sets opposite ideas side by side so the contrast hits hard.","Parallelism":"Repeats the same sentence pattern to build rhythm.","Metaphor":"Says one thing is another, without “like” or “as”.","Imagery":"Uses language that appeals to the senses.","Irony":"Means something different from, or opposite to, what is said.","List of abstract nouns":"Strings big ideas together so they sound weighty.","Direct address":"Speaks straight to the audience, usually with “you”."};
+const P="Practice line";
+const r1=[
+["We will march in the cities. We will march in the villages. We will march until we are heard.",P,"Parallelism",["Antithesis","List of abstract nouns","Direct address"]],
+["You, sitting in this room tonight, hold the power to decide.",P,"Direct address",["Parallelism","Imagery","Irony"]],
+["Their words were generous; their actions were cruel.",P,"Antithesis",["Imagery","List of abstract nouns","Direct address"]],
+["How generous of the minister to give us two whole minutes of his time.",P,"Irony",["Antithesis","Metaphor","Direct address"]],
+["We fight for dignity, equality, justice and freedom.",P,"List of abstract nouns",["Parallelism","Imagery","Irony"]],
+["The classroom smelled of chalk and wet wool; the radiator clanked in the corner.",P,"Imagery",["Metaphor","Antithesis","Direct address"]],
+["Hunger is a thief that visits every house on our street.",P,"Metaphor",["Parallelism","Irony","Antithesis"]],
+["…government of the people, by the people, for the people…","Lincoln, 1863","Parallelism",["Antithesis","List of abstract nouns","Metaphor"]]];
+const r2=[
+["We can not dedicate – we can not consecrate – we can not hallow – this ground.","Lincoln, 1863 · parallelism",
+"Three solemn near-synonyms pile up, each refused, so the living seem unable to add to what the dead did.",["Each verb is more forceful than the last, so Lincoln builds towards a call for the audience to fight.","The repeated 'we' unites speaker and crowd in pride at having made this ground holy together."],
+"The accumulation is all in the negative: it humbles the speaker and audience. It is neither a battle cry nor self-congratulation."],
+["I am here as a soldier who has temporarily left the field of battle…","Pankhurst, 1913, to an American audience · metaphor",
+"It recasts a suffragette's lawbreaking as warfare, asking to be judged as a combatant, not a criminal.",["It presents her as weary and wounded, asking the audience to pity women who have suffered for the vote.","It signals that she has given up militancy for now and has come to argue by peaceful means instead."],
+"A soldier on leave is still at war. 'Temporarily' promises a return, and the image claims legitimacy rather than pity."],
+["It is not light that is needed, but fire.","Douglass, 1852 · metaphor and antithesis",
+"Rejecting 'light' implies the audience already knows the facts; what it lacks is moral urgency.",["Rejecting 'light' implies the audience is ignorant and that only shock will make it learn the facts.","Choosing 'fire' urges the audience to take up arms, since reasoned argument has now failed."],
+"Light stands for explanation. He says more of it is unnecessary. The fire is rhetorical: scorching words, not literal revolt."],
+["I have the body but of a weak and feeble woman; but I have the heart and stomach of a king.","Attributed to Elizabeth I, 1588 · antithesis",
+"She voices the prejudice first, then outflanks it by claiming a king's courage without disputing it.",["She rejects the prejudice outright, insisting that women are as physically strong as any king.","She admits her weakness to place the troops above her, handing them the authority of a king."],
+"A defensible reading: she leaves the stereotype standing and makes herself the exception. Shrewd more than egalitarian."],
+["Thank you, minister, for finding the time to visit us after eleven years.","Practice line · irony",
+"The thanks is a mask: the politeness makes the delay itself the accusation, and leaves the minister nothing to object to.",["It shows the community is patient and polite, so the minister will be moved to help.","The number eleven supplies hard evidence, so the line works mainly as a statistic."],
+"The words say thanks; the facts say neglect. The speaker never has to accuse, and any complaint from the minister would admit the point."],
+["The river now runs grey, the fish float belly-up, and the air above the bank smells of rotten eggs.","Practice line · imagery",
+"Sight and smell make the damage something the audience feels, not just something it is told.",["Three facts in a row supply statistics, so the audience is persuaded by evidence alone.","The unpleasant details push the audience away, since people want to look away from disgust."],
+"Sensory detail turns pollution from an abstraction into a bodily experience. The senses persuade before the argument starts."]];
+const extract="The rich inheritance of justice, liberty, prosperity and independence, bequeathed by your fathers, is shared by you, not by me. The sunlight that brought life and healing to you, has brought stripes and death to me. This Fourth of July is yours, not mine. You may rejoice, I must mourn. To drag a man in fetters into the grand illuminated temple of liberty, and call upon him to join you in joyous anthems, were inhuman mockery and sacrilegious irony.";
+const r3=[[extract,"Frederick Douglass, formerly enslaved, invited by the Rochester Ladies' Anti-Slavery Society to address a mostly white audience, 5 July 1852",
+"One strong pair. FIRST, antithesis: 'shared by you, not by me', 'yours, not mine', 'You may rejoice, I must mourn'. Opposites are set side by side again and again, with 'you' and 'me' as the poles, so a nation that claims to be one is split in front of the people who invited him. SECOND, metaphor: 'The sunlight that brought life and healing to you, has brought stripes and death to me.' One source gives opposite results, and 'stripes' (whip lashes) turns an abstract exclusion into violence on the body. Why these two beat the rest: antithesis builds the division the whole passage argues, and the metaphor shows what that division costs. Irony is the serious rival, because Douglass names it himself in the last sentence, but it labels what the antithesis and metaphor have already done. The list of abstract nouns in sentence 1 matters too: those big words are the inheritance he is shut out of."]];
+const $=id=>document.getElementById(id),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+for(const k in bank){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=bank[k];$('bank').append(t,d)}
+let pts=0,left=1200,timer,round=1,i=0,endAt=0,warned=false,timeUp=false,done=false;
+let choice=null,shown=false,draft='',revealed=false,ticks=[],improve='';
+const KEY='device-drill-v2';
+function save(){if(!endAt)return;try{localStorage.setItem(KEY,JSON.stringify({pts,round,i,endAt,warned,peer,choice,shown,draft,revealed,ticks,improve,done,at:Date.now()}))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&Date.now()-v.at<5400000?v:null}catch(e){return null}}
+function wipe(){endAt=0;try{localStorage.removeItem(KEY)}catch(e){}}
+function next(){i++;choice=null;shown=false;show()}
+function jump(){round=3;i=0;choice=null;shown=false;show()}
+function burst(word,colour){const d=document.createElement('div');d.className='burst';d.textContent=word;d.style.setProperty('--c',colour);d.setAttribute('aria-hidden','true');document.body.append(d);setTimeout(()=>d.remove(),850)}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let peer=0;
+function paint(){$('score').textContent=round===3?'Peer '+peer+'/5':'Drill '+pts+'/20'}
+function add(n){pts+=n;paint()}
+function clockText(){$('clock').textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'TIME UP'}
+function tick(){if(!endAt||done)return;left=Math.max(0,Math.ceil((endAt-Date.now())/1000));clockText();
+if(left&&left<=540&&!warned){warned=true;save();if(round<3)warn(Math.ceil(left/60)+' minutes left. Suggested: move to the extract.',[['Jump to Round 3 (optional)',jump],['Keep going',()=>{}]])}
+if(!left&&!timeUp){timeUp=true;clearInterval(timer);if($('reveal'))$('reveal').disabled=false;
+expired()}}
+function expired(){warn('Time is up. The game stays open: wait for your teacher to say whether to carry on or stop.',[['OK',()=>{}]])}
+function run(){clearInterval(timer);timer=setInterval(tick,250);tick()}
+document.addEventListener('visibilitychange',tick);
+function warn(text,choices){const w=$('alert'),p=document.createElement('p');w.textContent='';p.textContent=text;w.append(p);
+choices.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.className='go';b.style.marginRight='10px';b.onclick=()=>{w.textContent='';fn()};w.append(b)})}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;$('stage').append(e);return e}
+function btn(text,fn){const b=el('button',text,'go');b.onclick=fn;return b}
+function show(){
+const set=[r1,r2,r3][round-1];
+if(i>=set.length){round++;i=0;choice=null;shown=false;if(round>3)return end();return show()}
+document.body.dataset.r=round;document.body.classList.add('playing');document.querySelector('details').hidden=round===1;const q=set[i];$('stage').textContent='';if(round===3&&left)$('alert').textContent='';paint();const card=$('stage');card.classList.remove('jolt');void card.offsetWidth;card.classList.add('jolt');
+$('round').textContent=['Name it','So what?','Choose it'][round-1]+' '+(i+1)+'/'+set.length;
+el('p','“'+q[0]+'”','q');$('stage').setAttribute('aria-label',$('round').textContent+': '+q[0]);$('say').textContent='';$('stage').focus();el('p',q[1],'src');
+const me='AB'[i%2],other='BA'[i%2];if(round<3)el('p',me+': choose. '+other+': explain why.');
+if(round<3){
+const right=q[2],box=el('div','','opts');
+const def=d=>d+': '+bank[d].replace(/^./,c=>c.toLowerCase())+'. ';
+const answer=fresh=>{const good=choice===right;[...box.children].forEach(c=>{c.disabled=true;c.className=c.textContent===right?'ok':c.textContent===choice?'no':''});
+if(fresh){shown=true;if(round===1)burst(good?pick(['BOOM!','ZAP!','YES!']):pick(['OOF!','NOPE!','SPLAT!']),good?'#00b873':'#e0218a');if(good)add(round);save()}
+el('div',round===1?(good?'':'You picked '+def(choice)+'This one is ')+def(right)+'Now say what it DOES here.':(good?'Yes. ':'Not quite. ')+q[4],'fb');
+$('say').textContent=$('stage').querySelector('.fb').textContent;const nx=btn('Explained? Next →',next);nx.focus({preventScroll:true});if(fresh)nx.scrollIntoView({block:'nearest'})};
+let gate;
+const lock=()=>{[...box.children].forEach(c=>{c.className=c.textContent===choice?'sel':''});
+if(!gate){gate=btn(other+' has explained → Show',()=>{gate.remove();answer(true)})}save()};
+mix([right,...q[3]]).forEach(o=>{const b=document.createElement('button');b.textContent=o;box.append(b);
+b.onclick=()=>{choice=o;lock();gate.scrollIntoView({block:'nearest'})}});
+if(shown)answer(false);else if(choice)lock();
+}else{
+el('p','Write at least 150 characters to unlock the model.');
+el('p','Choose the TWO devices that matter most. For each: device → quotation → effect here. Then one sentence on why these two beat the rest.');
+const t=el('textarea','');t.setAttribute('aria-label','Your analysis');
+const count=el('p','0/150 characters');count.id='count';
+t.value=draft;
+const b=btn('Compare with a model',()=>{revealed=true;save();model()});
+const model=()=>{t.readOnly=true;count.remove();b.remove();el('div',q[2],'fb');el('p','What does the model do that your analysis doesn’t?','q');el('p','Your answer is now locked. Peer assessment: hand over to another pair. They read your answer and tick only what you have earned. For every tick, point to the words that earn it. Other devices can be just as good.');
+['Names both devices accurately','Quotes the exact words','Explains effects specific to this extract','Links to audience or context','Justifies the choice of these two'].forEach((c,n)=>{const l=el('label',''),x=document.createElement('input');x.type='checkbox';x.checked=!!ticks[n];x.onchange=()=>{ticks[n]=x.checked;peer=ticks.filter(Boolean).length;paint();save()};l.append(x,' '+c)});
+el('p','Now take it back. One thing we would improve:');const m=el('textarea','');m.setAttribute('aria-label','One thing we would improve');m.style.minHeight='70px';m.value=improve;m.oninput=()=>{improve=m.value;save()};
+btn('Next',next);$('say').textContent='Model answer: '+q[2]};
+b.id='reveal';const gateCheck=()=>{const n=t.value.trim().length;count.textContent=n+'/150 characters';b.disabled=n<150&&left>0};
+gateCheck();t.oninput=()=>{draft=t.value;gateCheck();save()};
+if(revealed)model()}
+save()}
+function end(){done=true;save();document.body.classList.add('playing');document.body.dataset.r=3;$('stage').classList.remove('jolt');clearInterval(timer);$('alert').textContent='';$('stage').textContent='';$('round').textContent='Done';
+el('p','Drill score: '+pts+'/20','q');el('p','Analysis score (peer-assessed): '+peer+'/5','q');$('score').textContent='Finished';el('p','Exit task: tell your partner the one device you will not confuse again, and one verb better than "emphasises" (try: exposes, indicts, elevates, narrows, implicates).');
+el('p','Your analysis','q');el('p',draft.trim()||'Nothing written.','mine');
+if(improve.trim()){el('p','To improve','q');el('p',improve.trim(),'mine')}
+btn('Play again (clears this answer)',()=>{wipe();location.reload()})}
+$('start').onclick=()=>{$('alert').textContent='';wipe();endAt=Date.now()+1200000;run();show()};
+const old=load();
+if(old){const resume=()=>{({pts,round,i,endAt,warned,peer,choice,shown,draft,revealed,ticks,done,improve=''}=old);left=Math.max(0,Math.ceil((endAt-Date.now())/1000));clockText();timeUp=!left;
+if(done){end()}else{show();if(left)run();else expired()}};
+$('start').hidden=true;warn('There is a saved game on this device. Is it yours?',[['Resume ours',resume],['Not ours: clear it',()=>{wipe();$('start').hidden=false}]])}
+</script></main></body></html>
